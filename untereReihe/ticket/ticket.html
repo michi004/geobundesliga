@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Map Bot</title>
+    <link rel="stylesheet" href="mapbotStyle.css" />
+    <link rel="icon" href="../../icon.png" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+    <style>
+      /* Back Button */
+      /*.back-button {
+            display: inline-block;
+            background-color: #2a2c6b;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 16px;
+            border: 2px solid white;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+        }
+
+        .back-button:hover {
+            background-color: #74215d;
+            color: white;
+        }
+        
+        .back-button:visited {
+            color: white;
+        }*/
+
+      body {
+        /*font-family: Arial, sans-serif;*/
+        /*margin: 20px;*/
+        /*font-size: 18px;*/
+        color: #f0f3f7;
+      }
+
+      label {
+        font-weight: bold;
+        color: #f0f3f7;
+      }
+
+      #ergebnis {
+        margin-top: 20px;
+        font-size: 1.2em;
+        color: #f0f3f7;
+        white-space: pre-line; /* Damit Zeilenumbrüche angezeigt werden */
+      }
+      .checkbox-container {
+        margin-top: 10px;
+      }
+
+      .anzahl-container {
+        margin-top: 10px;
+      }
+
+      .anzahl-eingabe {
+        margin-top: 5px;
+        font-size: 13px;
+      }
+
+      .option-checkbox {
+        margin-right: 10px;
+        transform: scale(1.5); /* Vergrößert die Checkbox um 1.5x */
+      }
+
+      .extra-checkbox {
+        margin-right: 10px;
+        transform: scale(1.5); /* Vergrößert die Checkbox um 1.5x */
+        font-size: 16px;
+      }
+
+      a {
+        text-decoration: underline;
+      }
+
+      /* Nur Links in der Mapbot-Ausgabe */
+      #ergebnis2 a {
+        color: #f7e014;
+      }
+
+      #ergebnis2 a:visited {
+        color: #f7e014;
+      }
+
+      #additionalResult {
+        margin-top: 20px;
+        font-size: 1em;
+        color: #f0f3f7;
+        white-space: pre-line; /* Damit Zeilenumbrüche angezeigt werden */
+      }
+
+      #ergebnis2 {
+        margin-top: 20px;
+        font-size: 1em;
+        color: #f0f3f7;
+        white-space: pre-line; /* Damit Zeilenumbrüche angezeigt werden */
+      }
+
+      .info-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+      .info-item {
+        cursor: pointer;
+        background-color: #2a2c6b;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 5px;
+        text-align: center;
+        font-size: 16px;
+      }
+      .info-item:hover {
+        background-color: #0056b3;
+      }
+
+      /*.dropdown-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }*/
+
+      select {
+        font-size: 16px; /* Schriftgröße */
+      }
+
+      button {
+        font-size: 16px; /* Vergrößert den Text */
+        padding: 7px 13px; /* Macht den Button größer */
+        cursor: pointer;
+        border: none;
+        background-color: white;
+      }
+
+      #dropdowns {
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Alles in der Mitte zentrieren */
+        gap: 10px; /* Abstand zwischen den Dropdown-Leisten */
+      }
+
+      .dropdown-container {
+        display: grid;
+        grid-template-columns:
+          auto minmax(180px, max-content) minmax(180px, max-content)
+          34px;
+        align-items: center;
+        justify-content: center; /* Zentriert den Inhalt */
+        gap: 10px; /* Abstand zwischen den Dropdowns */
+        font-size: 1.2em;
+      }
+
+      .remove-btn {
+        position: static;
+        right: auto;
+        top: auto;
+        transform: none;
+        background: none;
+        border: none;
+        font-size: 20px; /* Größer machen */
+        color: white; /* Weiße Farbe für bessere Sichtbarkeit */
+        cursor: pointer;
+        transition: color 0.2s ease-in-out;
+      }
+
+      #add-button {
+        margin-top: 15px; /* Abstand nach unten */
+        margin-bottom: 20px; /* Mehr Platz zwischen den Buttons */
+      }
+
+      #generate-button {
+        margin-top: 20px; /* Mehr Platz zwischen den Buttons */
+      }
+
+      header {
+        background-color: #1a012b;
+        padding: 30px 40px;
+        flex-shrink: 0;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      header .logo {
+        font-weight: bold;
+        font-size: 1.6rem;
+        display: flex;
+        align-items: center;
+      }
+
+      header nav a {
+        text-decoration: none;
+        color: white;
+        margin: 0 10px;
+      }
+
+      header nav a:visited {
+        color: white;
+      }
+
+      header nav a:hover {
+        color: #ffcc00;
+        background-color: transparent;
+      }
+
+      header .btn-discord {
+        background: #4b1d69;
+        padding: 6px 12px;
+        border-radius: 6px;
+        color: white;
+        text-decoration: none;
+        margin-left: 10px;
+      }
+
+      .btn-discord:hover {
+        border-color: #9b5de5;
+        background-color: #5b2a86;
+      }
+
+      main {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .map-output {
+        margin-top: 20px;
+        font-size: 1em;
+        color: #f0f3f7;
+        white-space: pre-line;
+      }
+
+      .map-output a,
+      .map-output a:visited {
+        color: #f7e014;
+      }
+
+      .mapbot-panel {
+        align-items: stretch;
+        text-align: center;
+      }
+
+      .mapbot-section {
+        box-sizing: border-box;
+        margin-bottom: 1rem;
+        width: 100%;
+      }
+
+      .mapbot-section:last-of-type {
+        margin-bottom: 0;
+      }
+
+      .section-title {
+        color: #fff;
+        font-size: 1.35rem;
+        font-weight: 800;
+        margin: 0 0 0.85rem;
+        text-align: center;
+      }
+
+      .section-copy {
+        color: #dcd6e0;
+        margin: -0.35rem auto 1rem;
+        max-width: 60ch;
+        text-align: center;
+      }
+
+      .info-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+        gap: 0.65rem;
+        margin-bottom: 0;
+      }
+
+      .info-item {
+        min-width: 0;
+        overflow-wrap: anywhere;
+        width: 100%;
+      }
+
+      .generator-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        align-items: start;
+      }
+
+      .tool-card {
+        align-items: center;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        padding: 1rem;
+      }
+
+      .tool-card.full-width {
+        grid-column: 1 / -1;
+      }
+
+      .tool-card label {
+        display: block;
+        font-size: 1.15rem;
+        font-family: inherit !important;
+        font-weight: 800;
+        margin: 0 0 0.7rem !important;
+        text-align: center;
+      }
+
+      .tool-card br {
+        display: none;
+      }
+
+      .tool-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+        justify-content: center;
+        margin-top: 0.85rem;
+      }
+
+      #add-button,
+      #generate-button {
+        margin: 0;
+      }
+
+      .extra-options {
+        display: grid;
+        gap: 0.45rem;
+        justify-content: center;
+        text-align: left;
+      }
+
+      .extra-options label {
+        align-items: center;
+        display: flex;
+        font-size: 1rem;
+        gap: 0.55rem;
+        margin: 0;
+      }
+
+      .map-output {
+        background: rgba(0, 0, 0, 0.18);
+        border-radius: 8px;
+        box-sizing: border-box;
+        display: grid;
+        gap: 0.55rem;
+        line-height: 1.35;
+        margin: 1rem auto 0;
+        max-width: 960px;
+        min-height: 2.5rem;
+        padding: 0.75rem;
+        text-align: left;
+        width: 100%;
+      }
+
+      .map-output:empty {
+        display: none;
+      }
+
+      .output-list {
+        display: grid;
+        gap: 0.55rem;
+      }
+
+      .output-item,
+      .output-single,
+      .output-empty {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        padding: 0.6rem 0.7rem;
+      }
+
+      .output-item {
+        align-items: center;
+        display: grid;
+        gap: 0.65rem;
+        grid-template-columns: auto minmax(0, 1fr);
+        min-width: 0;
+      }
+
+      .output-index,
+      .output-label {
+        color: #dcd6e0;
+        font-size: 0.82rem;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .output-index {
+        background-color: #330351;
+        border-radius: 999px;
+        color: white;
+        min-width: 4.25rem;
+        padding: 0.2rem 0.5rem;
+        text-align: center;
+      }
+
+      .output-main {
+        align-items: center;
+        display: flex;
+        gap: 0.35rem;
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+
+      .output-main a,
+      .output-main a:visited,
+      .output-value {
+        color: #f7e014;
+        font-weight: 800;
+      }
+
+      .output-main a {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .output-main a:hover {
+        color: #ffcc00;
+        background: transparent;
+      }
+
+      .output-chip {
+        background: rgba(255, 204, 0, 0.14);
+        border: 1px solid rgba(255, 204, 0, 0.28);
+        border-radius: 999px;
+        color: #ffcc00;
+        flex: 0 0 auto;
+        font-size: 0.82rem;
+        font-weight: 800;
+        padding: 0.12rem 0.45rem;
+        white-space: nowrap;
+      }
+
+      .output-single {
+        align-items: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .output-empty {
+        color: #dcd6e0;
+        font-weight: 700;
+        text-align: center;
+      }
+
+      select {
+        border: 0;
+        border-radius: 7px;
+        padding: 0.45rem 0.6rem;
+      }
+
+      #bo-select {
+        display: block;
+        margin: 0 auto 0.85rem;
+        width: min(220px, 100%);
+      }
+
+      #dropdowns {
+        width: 100%;
+      }
+
+      .dropdown-container {
+        grid-template-columns:
+          auto minmax(180px, max-content) minmax(180px, max-content)
+          34px;
+      }
+
+      .dropdown-container select {
+        min-width: 180px;
+      }
+
+      .dropdown-container .remove-btn {
+        align-items: center;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 7px;
+        color: white;
+        display: inline-flex;
+        flex: 0 0 34px;
+        font-size: 1rem;
+        height: 34px;
+        justify-content: center;
+        line-height: 1;
+        margin: 0;
+        padding: 0;
+        position: static;
+        transform: none;
+        width: 34px;
+      }
+
+      .dropdown-container .remove-btn:hover,
+      .dropdown-container .remove-btn:focus {
+        background-color: #2a2c6b;
+        color: #ffcc00;
+      }
+
+      @media (max-width: 575.98px) {
+        .info-container {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .generator-grid {
+          grid-template-columns: 1fr;
+        }
+
+        #dropdowns {
+          width: 100%;
+        }
+
+        .dropdown-container {
+          grid-template-columns: 1fr;
+          width: 100%;
+        }
+
+        .dropdown-container select {
+          max-width: 100%;
+          min-width: 0;
+          width: 100%;
+        }
+
+        .map-label {
+          width: 100%;
+        }
+
+        .remove-btn {
+          position: static;
+          transform: none;
+          width: 100%;
+        }
+      }
+
+      @media (max-width: 360px) {
+        .info-container {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="../shared-page.css?v=3" />
+  </head>
+  <body>
+    <!-- Back button -->
+    <!--<a class="back-button" href="../../index.html">Start</a>-->
+
+    <!-- Header -->
+    <!--<header>
+        <h1>MapBot</h1>
+    </header>-->
+
+    <header class="site-header">
+      <a
+        class="brand"
+        href="../../index.html"
+        aria-label="Geo Bundesliga Startseite"
+      >
+        <img src="../../icon.png" alt="Icon" />
+        <span class="brand-text">Geo Bundesliga</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Hauptnavigation">
+        <a href="../archive/archive.html" aria-label="Archiv" title="Archiv"
+          ><i class="bi bi-archive nav-icon"></i
+          ><span class="nav-label">Archiv</span></a
+        >
+        <a
+          href="https://docs.google.com/document/d/11WWWQ7A1m6n9R86trTNLUGLqALgalhZpOkxdVoMzFAg/edit?usp=sharing"
+          aria-label="Regelwerk"
+          title="Regelwerk"
+          ><i class="bi bi-journal-text nav-icon"></i
+          ><span class="nav-label">Regelwerk</span></a
+        >
+        <a
+          class="active"
+          href="mapbot.html"
+          aria-label="Map Bot"
+          title="Map Bot"
+          ><i class="bi bi-geo-alt nav-icon"></i
+          ><span class="nav-label">Map Bot</span></a
+        >
+        <a
+          href="../stats/stats.html"
+          aria-label="Statistiken"
+          title="Statistiken"
+          ><i class="bi bi-bar-chart nav-icon"></i
+          ><span class="nav-label">Statistiken</span></a
+        >
+        <a
+          href="https://discord.gg/2p8meFK2"
+          class="btn-discord"
+          aria-label="DACH Discord"
+          title="DACH Discord"
+          ><i class="bi bi-discord nav-icon"></i
+          ><span class="nav-label">DACH Discord</span></a
+        >
+      </nav>
+    </header>
+
+    <main class="page-shell mapbot-panel">
+      <h1 class="page-title">Ticket erstellen</h1>
+      <iframe
+        src="https://docs.google.com/forms/d/e/1FAIpQLSfx1tTL59fVKVZykIunJusemS9Inrz5IvDGANpphBJSPzWHiA/viewform?embedded=true"
+        width="640"
+        height="1200"
+        frameborder="0"
+        marginheight="0"
+        marginwidth="0"
+        style="align-self: center"
+        >Wird geladen…</iframe
+      >
+    </main>
+  </body>
+</html>
